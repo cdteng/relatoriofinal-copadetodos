@@ -1,0 +1,2224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relatório executivo | Copa de TODOS 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #00a889;
+      --green-700: #007e68;
+      --green-900: #004d42;
+      --lime: #9cff00;
+      --yellow: #ffe461;
+      --yellow-soft: #fff8dc;
+      --blue: #2457d6;
+      --blue-700: #143aa2;
+      --blue-900: #071c68;
+      --blue-soft: #eaf1ff;
+      --ink: #071126;
+      --muted: #5c6474;
+      --line: #dbe8e5;
+      --paper: #ffffff;
+      --bg: #f3f8f6;
+      --soft: #eef8f4;
+      --soft-blue: #f3f7ff;
+      --soft-yellow: #fff6cd;
+      --shadow: 0 26px 70px rgba(21, 54, 83, .13);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background:
+        linear-gradient(180deg, #edf8f4 0%, #f7f9fb 44%, #eef5ff 100%);
+      color: var(--ink);
+      font-family: "Nunito Sans", Arial, Helvetica, sans-serif;
+      line-height: 1.42;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    .deck {
+      width: min(1360px, 76vw);
+      margin: 18px auto 36px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .quick-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      width: min(1360px, 76vw);
+      margin: 0 auto;
+      padding: 12px 0 8px;
+      background: rgba(243, 248, 246, .88);
+      backdrop-filter: blur(14px);
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .quick-nav a {
+      flex: 0 0 auto;
+      min-height: 32px;
+      padding: 7px 12px;
+      border: 1px solid rgba(0, 126, 104, .18);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .74);
+      color: #28504c;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 8px 18px rgba(21, 83, 74, .05);
+    }
+
+    .slide {
+      position: relative;
+      min-height: 760px;
+      overflow: hidden;
+      border: 1px solid rgba(219, 232, 229, .95);
+      border-radius: 30px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 58px;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 9px;
+      background: linear-gradient(90deg, var(--green) 0%, var(--lime) 38%, var(--yellow) 57%, var(--blue) 100%);
+      z-index: 1;
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 330px;
+      background:
+        linear-gradient(180deg, rgba(36, 87, 214, .11), rgba(0, 168, 137, .06));
+      clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
+      pointer-events: none;
+    }
+
+    .slide.hero::after {
+      width: 420px;
+      background:
+        linear-gradient(180deg, rgba(36, 87, 214, .22), rgba(156, 255, 0, .16));
+    }
+
+    .inner {
+      position: relative;
+      z-index: 2;
+      min-height: inherit;
+      padding: 42px 52px 44px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero .inner {
+      padding: 32px 38px 34px;
+    }
+
+    .hero .topline {
+      margin-bottom: 14px;
+    }
+
+    .hero .kicker {
+      margin-bottom: 8px;
+    }
+
+    .topline {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--green-900);
+      font-size: 15px;
+      font-weight: 850;
+    }
+
+    .mark {
+      position: relative;
+      flex: 0 0 auto;
+      width: 42px;
+      height: 27px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #ffffff 0 18%, var(--lime) 19% 46%, var(--green) 47% 100%);
+      box-shadow: inset -9px -7px 0 rgba(0, 77, 66, .16), 0 0 0 1px rgba(0, 77, 66, .08);
+    }
+
+    .mark::before,
+    .mark::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    .mark::before {
+      width: 8px;
+      height: 8px;
+      left: 8px;
+      top: 5px;
+    }
+
+    .mark::after {
+      width: 8px;
+      height: 8px;
+      right: 7px;
+      top: 4px;
+      background: var(--lime);
+    }
+
+    .slide-count {
+      min-width: 74px;
+      border-radius: 999px;
+      padding: 8px 13px;
+      background: #eef8f4;
+      color: var(--green-900);
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+      border: 1px solid rgba(0, 126, 104, .16);
+    }
+
+    .kicker {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      max-width: 920px;
+      color: #050712;
+      font-size: 58px;
+      line-height: 1.03;
+      letter-spacing: 0;
+      font-weight: 780;
+    }
+
+    h1 strong,
+    h2 strong,
+    .accent {
+      color: var(--green-900);
+      font-weight: 900;
+    }
+
+    h2 {
+      max-width: 920px;
+      color: #050712;
+      font-size: 42px;
+      line-height: 1.06;
+      letter-spacing: 0;
+      font-weight: 820;
+    }
+
+    h3 {
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1.16;
+      font-weight: 850;
+    }
+
+    .lead {
+      max-width: 900px;
+      margin-top: 16px;
+      color: #333949;
+      font-size: 19px;
+      line-height: 1.36;
+      font-weight: 520;
+    }
+
+    .lead em,
+    .note em {
+      font-style: italic;
+      font-weight: 650;
+      color: var(--green-900);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 13px;
+      align-items: start;
+      margin-top: 4px;
+      flex: 1;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .hero h1 {
+      max-width: 820px;
+      font-size: 36px;
+      line-height: 1.04;
+      font-weight: 820;
+    }
+
+    .hero .lead {
+      max-width: 840px;
+      margin-top: 12px;
+      font-size: 14.5px;
+      line-height: 1.34;
+    }
+
+    .hero-board {
+      display: grid;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .insight-strip {
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--green-900), var(--blue-900));
+      color: #fff;
+      padding: 13px 16px;
+      box-shadow: 0 20px 42px rgba(0, 77, 66, .18);
+    }
+
+    .insight-strip span {
+      display: block;
+      margin-bottom: 5px;
+      color: rgba(255,255,255,.72);
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .insight-strip p {
+      color: rgba(255,255,255,.9);
+      font-size: 13.5px;
+      line-height: 1.28;
+      font-weight: 560;
+    }
+
+    .insight-strip strong {
+      color: var(--lime);
+      font-weight: 900;
+    }
+
+    .hero-funnel {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      padding: 13px;
+      box-shadow: 0 16px 34px rgba(18, 55, 94, .06);
+    }
+
+    .hero-funnel h3 {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .hero-funnel h3 span {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .funnel {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .funnel-step {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      align-content: start;
+      min-height: 104px;
+      padding: 10px;
+      border-radius: 14px;
+      background: #f8fbfa;
+      border: 1px solid #e5efed;
+      color: inherit;
+    }
+
+    .funnel-step .stage {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 11px;
+      background: var(--soft);
+      color: var(--green-900);
+      font-size: 11px;
+      font-weight: 900;
+      border: 1px solid rgba(0, 126, 104, .14);
+    }
+
+    .funnel-step b {
+      color: var(--ink);
+      font-size: 12.5px;
+      line-height: 1.05;
+      font-weight: 900;
+    }
+
+    .funnel-step small {
+      color: var(--muted);
+      font-size: 10.5px;
+      line-height: 1.15;
+      font-weight: 750;
+    }
+
+    .funnel-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #e8f0ef;
+      overflow: hidden;
+    }
+
+    .funnel-bar i {
+      display: block;
+      width: var(--w);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green), var(--lime));
+    }
+
+    .funnel-step.blue .funnel-bar i {
+      background: linear-gradient(90deg, var(--blue), #6da1ff);
+    }
+
+    .funnel-step.yellow .funnel-bar i {
+      background: linear-gradient(90deg, #efc700, var(--yellow));
+    }
+
+    .home-channel-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .home-channel {
+      min-height: 106px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.94);
+      padding: 11px;
+      box-shadow: 0 14px 30px rgba(18, 55, 94, .05);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      color: inherit;
+    }
+
+    .home-channel:last-child {
+      grid-column: auto;
+    }
+
+    .home-icon {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 13px;
+      background: var(--blue-soft);
+      color: var(--blue-900);
+      font-size: 9px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .home-channel.green .home-icon {
+      background: var(--soft);
+      color: var(--green-900);
+    }
+
+    .home-channel.yellow .home-icon {
+      background: var(--yellow-soft);
+      color: #7a6700;
+    }
+
+    .home-channel b {
+      display: block;
+      color: var(--ink);
+      font-size: 12.4px;
+      line-height: 1.12;
+      font-weight: 900;
+    }
+
+    .home-channel small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10.4px;
+      line-height: 1.2;
+      font-weight: 650;
+    }
+
+    .more {
+      display: inline-flex;
+      width: max-content;
+      max-width: 100%;
+      margin-top: 8px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(0, 168, 137, .1);
+      color: var(--green-900);
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .score.dark .more {
+      background: rgba(255,255,255,.14);
+      color: #fff;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .score {
+      position: relative;
+      overflow: hidden;
+      min-height: 122px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      padding: 17px 17px 16px;
+      box-shadow: 0 18px 34px rgba(18, 55, 94, .07);
+    }
+
+    .score::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: var(--green);
+    }
+
+    .score.blue::before { background: var(--blue); }
+    .score.yellow::before { background: var(--yellow); }
+
+    .score.dark {
+      background: linear-gradient(180deg, var(--blue-700), var(--blue-900));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .score.dark::before { background: var(--lime); }
+
+    .score span {
+      display: block;
+      min-height: 28px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.14;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    .score.dark span {
+      color: rgba(255,255,255,.72);
+    }
+
+    .score b {
+      display: block;
+      margin-top: 9px;
+      color: var(--green-900);
+      font-size: 29px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .score.dark b {
+      color: #fff;
+    }
+
+    .score small {
+      display: block;
+      margin-top: 8px;
+      color: #747d8d;
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 650;
+    }
+
+    .score.dark small {
+      color: rgba(255,255,255,.76);
+    }
+
+    .hero-score-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .hero-score-grid .score {
+      min-height: 100px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      color: inherit;
+    }
+
+    .hero-score-grid .score:last-child {
+      grid-column: auto;
+      min-height: 100px;
+    }
+
+    .hero-score-grid .score span {
+      min-height: 0;
+      font-size: 10.4px;
+    }
+
+    .hero-score-grid .score b {
+      font-size: 22px;
+    }
+
+    .hero-score-grid .score small {
+      font-size: 10.5px;
+    }
+
+    .hero-score-grid .score .more {
+      display: inline-flex;
+      width: max-content;
+      max-width: 100%;
+      min-height: 0;
+      margin-top: auto;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(0, 168, 137, .1);
+      color: var(--green-900);
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 900;
+      text-transform: none;
+    }
+
+    .hero-score-grid .score.dark .more {
+      background: rgba(255,255,255,.14);
+      color: #fff;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(330px, .48fr);
+      gap: 24px;
+      align-items: start;
+      margin-top: 26px;
+    }
+
+    .content-grid.equal {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .content-grid.wide-left {
+      grid-template-columns: minmax(0, 1.24fr) minmax(320px, .76fr);
+    }
+
+    .panel,
+    .callout,
+    .metric-card,
+    .lesson,
+    .channel-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 16px 34px rgba(18, 55, 94, .06);
+    }
+
+    .panel {
+      padding: 24px;
+    }
+
+    .panel.blue {
+      background: linear-gradient(180deg, #f4f7ff, #ffffff);
+      border-color: #d7e2ff;
+    }
+
+    .panel.green {
+      background: linear-gradient(180deg, #edf9f4, #ffffff);
+      border-color: #ccece4;
+    }
+
+    .panel.yellow {
+      background: linear-gradient(180deg, #fff8dc, #ffffff);
+      border-color: #f1e2a6;
+    }
+
+    .panel.dark {
+      background: linear-gradient(150deg, var(--green-900), var(--blue-900));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 24px 50px rgba(0, 77, 66, .18);
+    }
+
+    .panel.dark h3,
+    .panel.dark .metric strong,
+    .panel.dark .list li strong {
+      color: #fff;
+    }
+
+    .panel.dark p,
+    .panel.dark .list li,
+    .panel.dark .muted {
+      color: rgba(255,255,255,.76);
+    }
+
+    .panel.dark .tag {
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      border-color: rgba(255,255,255,.18);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      min-height: 27px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--green-900);
+      border: 1px solid rgba(0, 126, 104, .15);
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+
+    .panel p,
+    .callout p {
+      color: #3c4351;
+      font-size: 15px;
+      line-height: 1.43;
+      font-weight: 540;
+    }
+
+    .panel p + p {
+      margin-top: 12px;
+    }
+
+    .note {
+      margin-top: 14px;
+      padding: 15px 16px;
+      border: 1px solid #d8e6f7;
+      border-radius: 14px;
+      background: var(--soft-blue);
+      color: #374257;
+      font-size: 13px;
+      line-height: 1.42;
+      font-weight: 620;
+    }
+
+    .note.green {
+      background: #edf9f4;
+      border-color: #ccece4;
+    }
+
+    .note.yellow {
+      background: var(--yellow-soft);
+      border-color: #efe0a8;
+    }
+
+    .metric-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .metric-card {
+      padding: 17px;
+      min-height: 92px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .metric-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .metric-card b {
+      display: block;
+      margin-top: 6px;
+      color: var(--green-900);
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .metric-card small {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.24;
+      font-weight: 680;
+    }
+
+    .metric-badge {
+      display: grid;
+      place-items: center;
+      min-width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: var(--soft);
+      color: var(--green-900);
+      font-size: 16px;
+      font-weight: 900;
+      border: 1px solid rgba(0, 126, 104, .16);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: #315551;
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 850;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list li {
+      position: relative;
+      padding-left: 18px;
+      color: #3c4351;
+      font-size: 15px;
+      line-height: 1.38;
+      font-weight: 560;
+    }
+
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .54em;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--green);
+    }
+
+    .list li strong {
+      color: var(--green-900);
+      font-weight: 900;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 16px 34px rgba(18, 55, 94, .05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 13px 15px;
+      text-align: left;
+      border-bottom: 1px solid #edf2f1;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--green-900);
+      background: #f3faf7;
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+
+    td {
+      color: #303846;
+      font-weight: 640;
+    }
+
+    td strong {
+      color: var(--blue-900);
+      font-weight: 900;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .mini {
+      min-height: 112px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 14px 30px rgba(18, 55, 94, .05);
+    }
+
+    .mini span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.16;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .mini b {
+      display: block;
+      margin-top: 8px;
+      color: var(--green-900);
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .mini p {
+      margin-top: 8px;
+      color: #5c6474;
+      font-size: 12px;
+      line-height: 1.28;
+      font-weight: 650;
+    }
+
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .channel-card {
+      position: relative;
+      min-height: 226px;
+      padding: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .channel-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      border-radius: 18px 18px 0 0;
+      background: var(--green);
+    }
+
+    .channel-card.blue::before { background: var(--blue); }
+    .channel-card.yellow::before { background: var(--yellow); }
+
+    .channel-card h3 {
+      font-size: 18px;
+    }
+
+    .channel-card .big {
+      color: var(--green-900);
+      font-size: 26px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .channel-card p {
+      color: #515b69;
+      font-size: 13px;
+      line-height: 1.34;
+      font-weight: 650;
+    }
+
+    .chart-list {
+      display: grid;
+      gap: 13px;
+      margin-top: 18px;
+    }
+
+    .bar-row {
+      display: grid;
+      gap: 7px;
+    }
+
+    .bar-row .bar-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: #303846;
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .bar-row .bar {
+      height: 10px;
+      border-radius: 999px;
+      background: #e8f0ef;
+      overflow: hidden;
+    }
+
+    .bar-row .fill {
+      display: block;
+      width: var(--w);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green), var(--lime));
+    }
+
+    .bar-row.blue .fill {
+      background: linear-gradient(90deg, var(--blue), #6da1ff);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .flow-step {
+      min-height: 120px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 12px 26px rgba(18, 55, 94, .05);
+    }
+
+    .flow-step span {
+      display: block;
+      color: var(--blue);
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 900;
+      margin-bottom: 9px;
+    }
+
+    .flow-step p {
+      color: #454d5b;
+      font-size: 13px;
+      line-height: 1.32;
+      font-weight: 650;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .timeline-item {
+      min-height: 112px;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 0 12px 26px rgba(18, 55, 94, .05);
+    }
+
+    .timeline-item b {
+      display: block;
+      color: var(--green-900);
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 7px;
+    }
+
+    .timeline-item p {
+      color: #48505e;
+      font-size: 13px;
+      line-height: 1.3;
+      font-weight: 650;
+    }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .lesson {
+      min-height: 220px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lesson .num {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--soft);
+      color: var(--green-900);
+      font-weight: 900;
+      border: 1px solid rgba(0, 126, 104, .16);
+    }
+
+    .lesson h3 {
+      font-size: 17px;
+    }
+
+    .lesson p {
+      color: #525b68;
+      font-size: 13px;
+      line-height: 1.36;
+      font-weight: 650;
+    }
+
+    .closing-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: 22px;
+      margin-top: 28px;
+      align-items: stretch;
+    }
+
+    .next-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .next-item {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .next-item b {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      color: var(--blue-900);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .next-item p {
+      color: #424b58;
+      font-size: 14px;
+      line-height: 1.35;
+      font-weight: 660;
+    }
+
+    .footnote {
+      margin-top: auto;
+      padding-top: 22px;
+      color: #6a7280;
+      font-size: 12px;
+      line-height: 1.32;
+      font-weight: 650;
+    }
+
+    @media (max-width: 1180px) {
+      .deck,
+      .quick-nav {
+        width: min(100% - 28px, 1080px);
+      }
+
+      .slide {
+        min-height: auto;
+      }
+
+      .inner {
+        min-height: auto;
+        padding: 36px;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      h2 {
+        font-size: 36px;
+      }
+
+      .hero-grid,
+      .content-grid,
+      .content-grid.equal,
+      .content-grid.wide-left,
+      .closing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .score-grid,
+      .channel-grid,
+      .lesson-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .flow,
+      .timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-score-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .home-channel-grid,
+      .funnel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .funnel-step {
+        grid-template-columns: 30px minmax(100px, .7fr) minmax(120px, 1fr) auto;
+        min-height: 72px;
+        align-content: center;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .deck,
+      .quick-nav {
+        width: min(100% - 18px, 1440px);
+      }
+
+      .quick-nav {
+        padding-top: 8px;
+      }
+
+      .slide {
+        border-radius: 20px;
+      }
+
+      .slide::after {
+        display: none;
+      }
+
+      .inner {
+        padding: 28px 22px 30px;
+      }
+
+      .topline {
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .brand {
+        font-size: 13px;
+      }
+
+      .slide-count {
+        min-width: 58px;
+        font-size: 11px;
+        padding: 7px 10px;
+      }
+
+      h1 {
+        font-size: 36px;
+        line-height: 1.05;
+      }
+
+      h2 {
+        font-size: 30px;
+      }
+
+      h3 {
+        font-size: 18px;
+      }
+
+      .lead {
+        font-size: 16px;
+      }
+
+      .hero-grid {
+        gap: 18px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .funnel-step {
+        grid-template-columns: 30px minmax(0, 1fr);
+      }
+
+      .funnel-step small,
+      .funnel-bar,
+      .funnel-step .more {
+        grid-column: 2;
+      }
+
+      .home-channel-grid,
+      .hero-score-grid,
+      .funnel {
+        grid-template-columns: 1fr;
+      }
+
+      .home-channel:last-child,
+      .hero-score-grid .score:last-child {
+        grid-column: auto;
+      }
+
+      .score-grid,
+      .channel-grid,
+      .mini-grid,
+      .lesson-grid,
+      .flow,
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+
+      .score,
+      .metric-card,
+      .channel-card,
+      .lesson {
+        min-height: auto;
+      }
+
+      .metric-card {
+        grid-template-columns: 1fr;
+      }
+
+      .metric-badge {
+        width: 56px;
+      }
+
+      .panel {
+        padding: 20px;
+      }
+
+      table {
+        min-width: 610px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .quick-nav {
+        display: none;
+      }
+
+      .deck {
+        width: 100%;
+        margin: 0;
+        gap: 0;
+      }
+
+      .slide {
+        min-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+        border: 0;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="quick-nav" aria-label="Navegação do relatório">
+    <a href="#visao-geral">Visão geral</a>
+    <a href="#executivo">Executivo</a>
+    <a href="#comercial">Comercial</a>
+    <a href="#omnichannel">Canais</a>
+    <a href="#meta">Meta Ads</a>
+    <a href="#push">Push</a>
+    <a href="#whatsapp">WhatsApp</a>
+    <a href="#inapp-email">In-App e E-mail</a>
+    <a href="#planejado">Planejado x realizado</a>
+    <a href="#aprendizados">Aprendizados</a>
+    <a href="#fechamento">Fechamento</a>
+  </nav>
+
+  <main class="deck">
+    <section class="slide hero" id="visao-geral">
+      <div class="inner">
+        <div class="topline">
+          <div class="brand"><span class="mark" aria-hidden="true"></span> Cartão de TODOS | CRM, Engajamento e CX</div>
+          <div class="slide-count">01 / 11</div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div>
+              <div class="kicker">Relatório executivo | Copa de TODOS 2026</div>
+              <h1>Visão geral da operação de <strong>engajamento, venda e recorrência</strong></h1>
+              <p class="lead">A campanha combinou produto, mídia paga e CRM em uma jornada única: gerar alcance, reativar a base, sustentar frequência, conduzir o filiado dentro do app e fechar a retirada nas franquias.</p>
+            </div>
+
+            <div class="score-grid hero-score-grid" aria-label="Big numbers da campanha">
+              <a class="score dark" href="#comercial">
+                <span>Itens vendidos</span>
+                <b>1,93 mi</b>
+                <small>Figurinhas e Álbuns em vendas ativas</small>
+                <span class="more">+ detalhes</span>
+              </a>
+              <a class="score" href="#comercial">
+                <span>Itens retirados</span>
+                <b>1,85 mi</b>
+                <small>95,56% de retirada nas franquias</small>
+                <span class="more">+ detalhes</span>
+              </a>
+              <a class="score blue" href="#comercial">
+                <span>Bolão de TODOS</span>
+                <b>122,7 mil</b>
+                <small>1,60 milhão de palpites realizados</small>
+                <span class="more">+ detalhes</span>
+              </a>
+              <a class="score yellow" href="#omnichannel">
+                <span>CRM e mídia</span>
+                <b>+510 mi</b>
+                <small>Envios de Push, WhatsApp, In-App, E-mail e Meta</small>
+                <span class="more">+ detalhes</span>
+              </a>
+              <a class="score" href="#planejado">
+                <span>Investimento total de mídia</span>
+                <b>R$ 213,7 mil</b>
+                <small>97% do orçamento disponível de mídia</small>
+                <span class="more">+ detalhes</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero-board" aria-label="Panorama de engajamento">
+            <div class="insight-strip">
+              <span>Leitura central</span>
+              <p><strong>O pico não veio de um canal isolado.</strong> Ele nasceu quando oferta, Brasil em alta, base menos saturada, mídia e CRM atuaram juntos.</p>
+            </div>
+
+            <div class="hero-funnel">
+              <h3>Funil da operação <span>do alcance à retirada</span></h3>
+              <div class="funnel">
+                <a class="funnel-step blue" href="#meta">
+                  <span class="stage">01</span>
+                  <b>Alcance</b>
+                  <small>Meta Ads: 26,8 mi impressões</small>
+                  <span class="funnel-bar"><i style="--w: 100%"></i></span>
+                  <span class="more">+ detalhes</span>
+                </a>
+                <a class="funnel-step yellow" href="#whatsapp">
+                  <span class="stage">02</span>
+                  <b>Reativação</b>
+                  <small>WhatsApp: 259,1 mil leituras</small>
+                  <span class="funnel-bar"><i style="--w: 72%"></i></span>
+                  <span class="more">+ detalhes</span>
+                </a>
+                <a class="funnel-step" href="#push">
+                  <span class="stage">03</span>
+                  <b>Frequência</b>
+                  <small>Push: +230 comunicações</small>
+                  <span class="funnel-bar"><i style="--w: 88%"></i></span>
+                  <span class="more">+ detalhes</span>
+                </a>
+                <a class="funnel-step blue" href="#inapp-email">
+                  <span class="stage">04</span>
+                  <b>Direcionamento</b>
+                  <small>In-App: 126.996 cliques únicos</small>
+                  <span class="funnel-bar"><i style="--w: 54%"></i></span>
+                  <span class="more">+ detalhes</span>
+                </a>
+                <a class="funnel-step" href="#comercial">
+                  <span class="stage">05</span>
+                  <b>Conversão física</b>
+                  <small>1,85 mi itens retirados</small>
+                  <span class="funnel-bar"><i style="--w: 96%"></i></span>
+                  <span class="more">+ detalhes</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="home-channel-grid">
+              <a class="home-channel" href="#meta">
+                <span class="home-icon">Meta</span>
+                <span><b>Mídia paga trouxe escala</b><small>371 mil cliques e 16,3 mil instalações atribuídas.</small><span class="more">+ detalhes</span></span>
+              </a>
+              <a class="home-channel yellow" href="#whatsapp">
+                <span class="home-icon">WA</span>
+                <span><b>WhatsApp reativou em ondas</b><small>Leitura evoluiu e apoiou picos do Bolão.</small><span class="more">+ detalhes</span></span>
+              </a>
+              <a class="home-channel green" href="#push">
+                <span class="home-icon">Push</span>
+                <span><b>Push sustentou frequência</b><small>Jogos, rodadas, promoções e fases decisivas.</small><span class="more">+ detalhes</span></span>
+              </a>
+              <a class="home-channel" href="#inapp-email">
+                <span class="home-icon">App</span>
+                <span><b>In-App conduziu a jornada</b><small>7,97% de CTR dentro do ambiente do app.</small><span class="more">+ detalhes</span></span>
+              </a>
+              <a class="home-channel green" href="#aprendizados">
+                <span class="home-icon">CX</span>
+                <span><b>Aprendizado: timing superou volume</b><small>Micro momentos e segmentação performaram melhor que ondas massivas.</small><span class="more">+ detalhes</span></span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="executivo">
+      <div class="inner">
+        <div class="topline">
+          <div class="brand"><span class="mark" aria-hidden="true"></span> Visão executiva</div>
+          <div class="slide-count">02 / 11</div>
+        </div>
+
+        <div class="kicker">Resumo para tomada de decisão</div>
+        <h2>O resultado comercial veio da <strong>sincronia entre oferta, timing e canal</strong></h2>
+        <p class="lead">A campanha entregou escala, retirada nas franquias e recorrência durante a competição. O ponto de atenção é a mensuração: os dados permitem leitura de correlação por janela, mas não atribuição individual de venda ou palpite por canal.</p>
+
+        <div class="content-grid wide-left">
+          <div class="panel green">
+            <span class="eyebrow">O que os dados mostram</span>
+            <ul class="list">
+              <li><strong>Demanda real:</strong> 1,85 milhão de itens foram retirados nas franquias, reduzindo o risco de tratar reserva ou clique como resultado final.</li>
+              <li><strong>Pico concentrado:</strong> 20/06 reuniu 560,9 mil reservas em um único dia, quase metade das reservas de junho.</li>
+              <li><strong>Recorrência de evento:</strong> 122,7 mil participantes fizeram 1,6 milhão de palpites, mas a tração ficou diretamente vinculada à Copa.</li>
+              <li><strong>CRM como motor de retorno:</strong> as ações de CRM geraram mais de 1 milhão de visitas à Home de Figurinhas.</li>
+              <li><strong>Eficiência contextual:</strong> campanhas em micro momentos superaram 4% de CTR, enquanto ondas massivas ficaram em geral entre 0,5% e 0,8%.</li>
+            </ul>
+          </div>
+
+          <div class="metric-stack">
+            <div class="metric-card">
+              <div>
+                <span>Momento de maior pressão</span>
+                <b>20/06</b>
+                <small>Primeira promoção de grande impacto</small>
+              </div>
+              <div class="metric-badge">560k</div>
+            </div>
+            <div class="metric-card">
+              <div>
+                <span>Push como frequência</span>
+                <b>+510 mi</b>
+                <small>Envios somados entre Figurinhas e Bolão</small>
+              </div>
+              <div class="metric-badge">39d</div>
+            </div>
+            <div class="metric-card">
+              <div>
+                <span>WhatsApp como reativação</span>
+                <b>259,1 mil</b>
+                <small>Mensagens lidas ao longo da operação</small>
+              </div>
+              <div class="metric-badge">52%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow" aria-label="Papel dos canais na jornada">
+          <div class="flow-step"><span>Meta</span><p>Ampliava alcance, tráfego e retorno ao app.</p></div>
+          <div class="flow-step"><span>WhatsApp</span><p>Reativava a base em ondas de alto impacto.</p></div>
+          <div class="flow-step"><span>Push</span><p>Sustentava frequência em jogos, rodadas e promoções.</p></div>
+          <div class="flow-step"><span>In-App</span><p>Conduzia o filiado já dentro do aplicativo.</p></div>
+          <div class="flow-step"><span>E-mail</span><p>Reforçava as ações finais de promoção e estoque.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="comercial">
+      <div class="inner">
+        <div class="topline">
+          <div class="brand"><span class="mark" aria-hidden="true"></span> Resultado comercial e participação</div>
+          <div class="slide-count">03 / 11</div>
+        </div>
+
+        <div class="kicker">Venda, retirada e Bolão</div>
+        <h2>A campanha converteu interesse em <strong>retirada efetiva nas franquias</strong></h2>
+        <p class="lead">O resultado comercial considera 1.922.059 Figurinhas e 12.466 Álbuns em vendas ativas. No encerramento, 1.837.084 Figurinhas e 11.571 Álbuns já haviam sido retirados.</p>
+
+        <div class="content-grid equal">
+          <div>
+            <div class="table-wrap">
+              <table aria-label="Resultado comercial">
+                <thead>
+                  <tr>
+                    <th>Produto</th>
+                    <th>Vendas ativas</th>
+                    <th>Retiradas</th>
+                    <th>Leitura</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Figurinhas</td>
+                    <td><strong>1.922.059</strong></td>
+                    <td><strong>1.837.084</strong></td>
+                    <td>Principal motor comercial da campanha</td>
+                  </tr>
+                  <tr>
+                    <td>Álbuns</td>
+                    <td><strong>12.466</strong></td>
+                    <td><strong>11.571</strong></td>
+                    <td>Venda complementar ao produto de maior escala</td>
+                  </tr>
+                  <tr>
+                    <td>Total</td>
+                    <td><strong>1.934.525</strong></td>
+                    <td><strong>1.848.655</strong></td>
+                    <td>95,56% de retirada sobre vendas ativas</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="note green">A retirada é o indicador comercial mais consistente do relatório, porque demonstra que a demanda avançou além de clique, reserva ou intenção.</div>
+          </div>
+
+          <div class="panel blue">
+            <span class="eyebrow">Bolão de TODOS</span>
+            <div class="mini-grid">
+              <div class="mini">
+                <span>Participantes</span>
+                <b>122.726</b>
+                <p>Base final do Bolão</p>
+              </div>
+              <div class="mini">
+                <span>Palpites</span>
+                <b>1.604.989</b>
+                <p>Volume total realizado</p>
+              </div>
+              <div class="mini">
+                <span>Média por pessoa</span>
+                <b>13,08</b>
+                <p>Recorrência durante a competição</p>
+              </div>
+            </div>
+
+            <ul class="list">
+              <li>Antes da aceleração, o Bolão possuía 82.072 participantes.</li>
+              <li>O encerramento em 122.726 representa 40.654 novos participantes.</li>
+              <li>O crescimento foi de 49,53%, atingindo 94,4% do limite inferior da projeção de 130 mil.</li>
+            </ul>
+
+            <div class="note">A eliminação do Brasil reduziu a tração natural na reta final, principalmente porque a projeção havia sido construída em um momento de maior interesse pela competição.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="omnichannel">
+      <div class="inner">
+        <div class="topline">
+          <div class="brand"><span class="mark" aria-hidden="true"></span> Performance dos canais</div>
+          <div class="slide-count">04 / 11</div>
+        </div>
+
+        <div class="kicker">Operação omnichannel</div>
+        <h2>Cada canal cumpriu um papel diferente na <strong>mesma jornada de engajamento</strong></h2>
+        <p class="lead">Os resultados abaixo não foram somados em um único indicador porque as metodologias são diferentes e podem envolver o mesmo usuário em mais de um canal.</p>
+
+        <div class="channel-grid">
+          <article class="channel-card blue">
+            <h3>Meta Ads</h3>
+            <div class="big">26,8 mi</div>
+            <p>Impressões em mídia paga, com 371.127 cliques e 16.257 instalações atribuídas.</p>
+            <span class="tag">R$ 213,7 mil investidos</span>
+          </article>
+          <article class="channel-card">
+            <h3>Push</h3>
+            <div class="big">+510 mi</div>
+            <p>Envios somados em Figurinhas e Bolão, com mais de 252 milhões de impressões.</p>
+            <span class="tag">+230 comunicações</span>
+          </article>
+          <article class="channel-card yellow">
+            <h3>WhatsApp</h3>
+            <div class="big">499,3 mil</div>
+            <p>Mensagens processadas, 259.093 leituras e taxa consolidada de 51,89%.</p>
+            <span class="tag">R$ 155,7 mil de mensageria CRM</span>
+          </article>
+          <article class="channel-card blue">
+            <h3>In-App</h3>
+            <div class="big">7,97%</div>
+            <p>CTR sobre 1.593.175 impressões e 126.996 cliques únicos.</p>
+            <span class="tag">14 campanhas</span>
+          </article>
+          <article class="channel-card">
+            <h3>E-mail</h3>
+            <div class="big">473,3 mil</div>
+            <p>E-mails entregues nas duas ações finais: Promoção da Final e Queima de Estoque.</p>
+            <span class="tag">18.498 aberturas</span>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <div class="panel dark">
+            <span class="eyebrow">Síntese de impacto</span>
+            <p>A campanha funcionou como uma engrenagem de presença: mídia aumentou cobertura, CRM sustentou frequência e canais proprietários conduziram o usuário dentro do app.</p>
+            <div class="tags">
+              <span class="tag">Alcance</span>
+              <span class="tag">Retorno ao app</span>
+              <span class="tag">Compra</span>
+              <span class="tag">Retirada</span>
+              <span class="tag">Palpite</span>
+            </div>
+          </div>
+          <div class="panel yellow">
+            <span class="eyebrow">Cuidado de leitura</span>
+            <p>Push, Meta, WhatsApp, In-App e E-mail não devem ser ranqueados apenas por volume. O melhor indicador muda conforme o papel do canal: alcance, leitura, clique, visita, compra, retirada ou retorno ao Bolão.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="meta">
+      <div class="inner">
+        <div class="topline">
+          <div class="brand"><span class="mark" aria-hidden="true"></span> Canal 1 | Meta Ads</div>
+          <div class="slide-count">05 / 11</div>
+        </div>
+
+        <div class="kicker">Alcance pago e tráfego</div>
+        <h2>Meta concentrou a verba porque havia <strong>janela curta e material pronto</strong></h2>
+        <p class="lead">A mídia começou em 20 de maio e permaneceu ativa até o encerramento. Dos R$ 220 mil disponibilizados, foram utilizados R$ 213.705,70, equivalentes a 97,14% da verba.</p>
+
+        <div class="score-grid">
+          <div class="score dark">
+            <span>Verba utilizada</span>
+            <b>97,14%</b>
+            <small>R$ 213.705,70 de R$ 220 mil</small>
+          </div>
+          <div class="score blue">
+            <span>Impressões</span>
+            <b>26,8 mi</b>
+            <small>Campanhas de mídia paga</small>
+          </div>
+          <div class="score">
+            <span>Cliques de tráfego</span>
+            <b>371,1 mil</b>
+            <small>Acima da estimativa inicial de 65 mil a 130 mil</small>
+          </div>
+          <div class="score yellow">
+            <span>Interações</span>
+            <b>48,1 mil</b>
+            <small>Campanha de engajamento</small>
+          </div>
+          <div class="score">
+            <span>Instalações atribuídas</span>
+            <b>16,3 mil</b>
+            <small>Resultado complementar</small>
+          </div>
+        </div>
+
+        <div class="content-grid equal">
+          <div class="panel blue">
+            <span class="eyebrow">Decisão de canal</span>
+            <p>A execução ficou concentrada no Meta porque a campanha precisava ganhar escala rapidamente. A plataforma já possuía peças, públicos e campanhas disponíveis para ativação imediata.</p>
+            <p>TikTok e YouTube não foram descartados por performance. Eles não chegaram a ser executados em condições suficientes para uma avaliação segura, principalmente pela falta de conteúdo em vídeo adequado para a janela.</p>
+          </div>
+
+          <div class="panel green">
+            <span class="eyebrow">Leitura de conversão</span>
+            <p>As instalações são resultado complementar, não o objetivo central. Grande parte da comunicação falava com filiados que já tinham aplicativo, com foco em retorno ao app, compra de Figurinhas e participação no Bolão.</p>
+            <div class="note">Os eventos de compra do Meta não foram usados para avaliar conversão, pois a quantidade registrada na plataforma não refletia o volume real do dashboard comercial.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="push">
+      <div class="inner">
+        <div class="topline">
+          <div class="brand"><span class="mark" aria-hidden="true"></span> Canal 2 | Push Notification</div>
+          <div class="slide-count">06 / 11</div>
+        </div>
+
+        <div class="kicker">Frequência e micro momentos</div>
+        <h2>O Push sustentou a operação por 39 dias e funcionou melhor com <strong>contexto imediato</strong></h2>
+        <p class="lead">O canal acompanhou jogos, abertura de rodadas, promoções, alterações de preço e fases decisivas. As ondas massivas deram cobertura, mas os picos vieram de mensagens segmentadas e próximas do momento de decisão.</p>
+
+        <div class="table-wrap">
+          <table aria-label="Performance de Push">
+            <thead>
+              <tr>
+                <th>Frente</th>
+                <th>Comunicações</th>
+                <th>Envios</th>
+                <th>Impressões</th>
+                <th>Performance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Figurinhas e Álbuns</td>
+                <td><strong>+150</strong></td>
+                <td><strong>+320 milhões</strong></td>
+                <td><strong>+160 milhões</strong></td>
+                <td>CTR médio próximo de 0,8%, com picos acima de 4%</td>
+              </tr>
+              <tr>
+                <td>Bolão de TODOS</td>
+                <td><strong>+80</strong></td>
+                <td><strong>+190 milhões</strong></td>
+                <td><strong>+92 milhões</strong></td>
+                <td>CTR médio próximo de 0,8%, com picos acima de 4,5%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="content-grid">
+          <div class="panel green">
+            <span class="eyebrow">Narrativa de Bolão</span>
+            <div class="timeline">
+              <div class="timeline-item"><b>Lançamento</b><p>Cadastro e primeiros palpites para criar entrada na jornada.</p></div>
+              <div class="timeline-item"><b>Rodadas</b><p>Abertura de palpites e lembretes conectados aos jogos do dia.</p></div>
+              <div class="timeline-item"><b>Mata-mata</b><p>Quartas, semifinais e final com reforço de urgência.</p></div>
+              <div class="timeline-item"><b>Premiações</b><p>Novos prêmios usados como gatilho de retorno ao app.</p></div>
+            </div>
+          </div>
+
+          <div class="panel blue">
+            <span class="eyebrow">Leitura de eficiência</span>
+            <p>O alcance foi importante para cobertura, mas o timing determinou a intensidade da resposta. Campanhas poucas horas antes dos jogos, na abertura de rodadas e em mudanças de oferta performaram melhor.</p>
+            <div class="chart-list">
+              <div class="bar-row" style="--w: 18%">
+                <div class="bar-top"><span>Ondas massivas</span><span>0,5% a 0,8% CTR</span></div>
+                <div class="bar"><span class="fill"></span></div>
+              </div>
+              <div class="bar-row blue" style="--w: 92%">
+                <div class="bar-top"><span>Micro momentos</span><span>picos acima de 4%</span></div>
+                <div class="bar"><span class="fill"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="whatsapp">
+      <div class="inner">
+        <div class="topline">
+          <div class="brand"><span class="mark" aria-hidden="true"></span> Canal 3 | WhatsApp</div>
+          <div class="slide-count">07 / 11</div>
+        </div>
+
+        <div class="kicker">Reativação de alto impacto</div>
+        <h2>WhatsApp ganhou eficiência com higienização de base e <strong>reforçou os picos do Bolão</strong></h2>
+        <p class="lead">O canal foi usado em momentos específicos, com R$ 155.735,36 de verba mensal de CRM/mensageria para WhatsApp, aportada em distribuições para este projeto. Esse valor fica separado da verba de mídia, do piloto e do aporte de Marketing. A taxa de leitura consolidada foi de 51,89% sobre mensagens processadas.</p>
+
+        <div class="content-grid wide-left">
+          <div>
+            <div class="table-wrap">
+              <table aria-label="Resumo de WhatsApp por frente">
+                <thead>
+                  <tr>
+                    <th>Frente</th>
+                    <th>Processadas</th>
+                    <th>Lidas</th>
+                    <th>Taxa de leitura</th>
+                    <th>Verba CRM/mensageria</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Figurinhas</td>
+                    <td><strong>113.667</strong></td>
+                    <td><strong>59.572</strong></td>
+                    <td>52,41%</td>
+                    <td>R$ 34.779,84</td>
+                  </tr>
+                  <tr>
+                    <td>Bolão de TODOS</td>
+                    <td><strong>385.658</strong></td>
+                    <td><strong>199.521</strong></td>
+                    <td>51,74%</td>
+                    <td>R$ 120.955,52</td>
+                  </tr>
+                  <tr>
+                    <td>Total</td>
+                    <td><strong>499.325</strong></td>
+                    <td><strong>259.093</strong></td>
+                    <td>51,89%</td>
+                    <td>R$ 155.735,36</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="note yellow">Os R$ 155.735,36 representam verba mensal de CRM/mensageria em WhatsApp, aportada em distribuições para este projeto. Esse valor não compõe o orçamento de mídia, o piloto nem o aporte adicional de Marketing.</div>
+
+            <div class="mini-grid">
+              <div class="mini">
+                <span>Figurinhas</span>
+                <b>55,79%</b>
+                <p>Taxa de leitura em julho, contra 44,60% no teste de abril</p>
+              </div>
+              <div class="mini">
+                <span>Bolão em julho</span>
+                <b>58,94%</b>
+                <p>244.890 mensagens e 144.337 leituras</p>
+              </div>
+              <div class="mini">
+                <span>Sobre entregues</span>
+                <b>75,9%</b>
+                <p>Leitura no consolidado do Bolão com entrega confirmada</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel yellow">
+            <span class="eyebrow">Efeito observado</span>
+            <p>Nos dias 01, 02 e 03/07, a sequência Novos Prêmios gerou 144,3 mil leituras. No mesmo período, a participação diária saiu de aproximadamente 2 mil usuários e chegou a 6,2 mil por dia.</p>
+            <p>No lançamento, os primeiros disparos também coincidiram com o maior pico diário do Bolão: mais de 12 mil usuários únicos em 13/06.</p>
+            <div class="note">A leitura é de correlação temporal. Sem atribuição individual, não é possível afirmar que cada participação veio diretamente do WhatsApp.</div>
+          </div>
+        </div>
+
+        <div class="content-grid equal">
+          <div class="panel green">
+            <span class="eyebrow">Evolução operacional</span>
+            <ul class="list">
+              <li>Mensagens não entregues caíram de 38% em junho para 13% em julho.</li>
+              <li>Leitura sobre mensagens entregues subiu de aproximadamente 73% para 77%.</li>
+              <li>Taxa de descadastro ficou próxima de 1%.</li>
+              <li>Erro técnico consolidado do Bolão permaneceu próximo de 0,95%.</li>
+            </ul>
+          </div>
+
+          <div class="panel blue">
+            <span class="eyebrow">Leitura estratégica</span>
+            <p>O avanço indica efeito direto da higienização e do refinamento da base entre o lançamento e a reta decisiva. O canal mostrou melhor uso quando ativado em ondas pontuais, com mensagem forte e motivo claro para voltar ao app.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="inapp-email">
+      <div class="inner">
+        <div class="topline">
+          <div class="brand"><span class="mark" aria-hidden="true"></span> Canais 4 e 5 | In-App e E-mail</div>
+          <div class="slide-count">08 / 11</div>
+        </div>
+
+        <div class="kicker">Jornada dentro do app e fechamento</div>
+        <h2>In-App completou a jornada no aplicativo; E-mail reforçou as <strong>ações finais</strong></h2>
+        <p class="lead">O In-App atuou quando o filiado já estava dentro do aplicativo, conectando a navegação ao Bolão ou à compra de Figurinhas. O E-mail entrou como reforço de fechamento.</p>
+
+        <div class="content-grid equal">
+          <div class="panel green">
+            <span class="eyebrow">In-App</span>
+            <div class="mini-grid">
+              <div class="mini">
+                <span>Campanhas</span>
+                <b>14</b>
+                <p>8 de Figurinhas e 6 do Bolão</p>
+              </div>
+              <div class="mini">
+                <span>Perfis impactados</span>
+                <b>1,59 mi</b>
+                <p>1.588.428 perfis</p>
+              </div>
+              <div class="mini">
+                <span>CTR</span>
+                <b>7,97%</b>
+                <p>126.996 cliques únicos</p>
+              </div>
+            </div>
+            <p style="margin-top:18px;">O papel do In-App foi reduzir fricção. Ele encontrou o usuário no ambiente certo e transformou navegação em direção: Bolão, compra de Figurinhas ou ação de encerramento.</p>
+          </div>
+
+          <div>
+            <div class="table-wrap">
+              <table aria-label="Performance de E-mail">
+                <thead>
+                  <tr>
+                    <th>Campanha</th>
+                    <th>Entregues</th>
+                    <th>Aberturas</th>
+                    <th>Leitura</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Promoção da Final</td>
+                    <td><strong>327.070</strong></td>
+                    <td><strong>12.783</strong></td>
+                    <td>Reforço da reta decisiva</td>
+                  </tr>
+                  <tr>
+                    <td>Queima de Estoque</td>
+                    <td><strong>146.195</strong></td>
+                    <td><strong>5.715</strong></td>
+                    <td>Fechamento comercial</td>
+                  </tr>
+                  <tr>
+                    <td>Total</td>
+                    <td><strong>473.265</strong></td>
+                    <td><strong>18.498</strong></td>
+                    <td>Canal de apoio, não motor principal</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="note yellow">Mais de 74% da navegação da campanha de queima de estoque ocorreu por smartphones, coerente com uma jornada concentrada no aplicativo.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="planejado">
+      <div class="inner">
+        <div class="topline">
+          <div class="brand"><span class="mark" aria-hidden="true"></span> Planejado x realizado</div>
+          <div class="slide-count">09 / 11</div>
+        </div>
+
+        <div class="kicker">Execução versus cenário inicial</div>
+        <h2>O plano cresceu durante a campanha, mas a ampliação chegou em <strong>fase avançada</strong></h2>
+        <p class="lead">O cenário de mídia previa R$ 150 mil entre Meta, TikTok e YouTube. Com o aporte adicional de Marketing, o orçamento disponível de mídia chegou a R$ 220 mil e a execução realizada foi de R$ 213.705,70, equivalente a 97,14% da verba disponível.</p>
+
+        <div class="table-wrap">
+          <table aria-label="Planejado versus realizado">
+            <thead>
+              <tr>
+                <th>Indicador</th>
+                <th>Planejado</th>
+                <th>Realizado</th>
+                <th>Leitura</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Piloto</td>
+                <td>R$ 50 mil</td>
+                <td><strong>Executado</strong></td>
+                <td>Primeira fase da pressão paga</td>
+              </tr>
+              <tr>
+                <td>Verba final de mídia</td>
+                <td>R$ 150 mil</td>
+                <td><strong>R$ 220 mil</strong></td>
+                <td>Incluiu R$ 70 mil adicionais do Marketing</td>
+              </tr>
+              <tr>
+                <td>Investimento total de mídia</td>
+                <td>Até R$ 150 mil no desenho inicial</td>
+                <td><strong>R$ 213.705,70</strong></td>
+                <td>97,14% do orçamento disponível de mídia foi utilizado</td>
+              </tr>
+              <tr>
+                <td>Canais de mídia</td>
+                <td>Meta, TikTok e YouTube</td>
+                <td><strong>Meta</strong></td>
+                <td>Concentração por velocidade e disponibilidade de material</td>
+              </tr>
+              <tr>
+                <td>Cliques estimados</td>
+                <td>65 mil a 130 mil</td>
+                <td><strong>371.127</strong></td>
+                <td>Volume acima da faixa estimada</td>
+              </tr>
+              <tr>
+                <td>Mensagens de WhatsApp</td>
+                <td>93 mil</td>
+                <td><strong>499.325 processadas</strong></td>
+                <td>Escala muito superior ao desenho inicial</td>
+              </tr>
+              <tr>
+                <td>Participantes projetados</td>
+                <td>130 mil a 170 mil</td>
+                <td><strong>122.726</strong></td>
+                <td>94,4% do limite inferior projetado</td>
+              </tr>
+              <tr>
+                <td>ROAS</td>
+                <td>220% a 400%</td>
+                <td><strong>Não validado</strong></td>
+                <td>Não havia visão consolidada de receita incremental, margem e origem individual</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="content-grid equal">
+          <div class="panel blue">
+            <span class="eyebrow">Ampliação da verba</span>
+            <p>O aporte adicional permitiu ampliar alcance, mas reduziu o tempo para testar novos públicos, renovar peças e distribuir verba entre diferentes plataformas.</p>
+          </div>
+          <div class="panel yellow">
+            <span class="eyebrow">ROAS</span>
+            <p>O Cash In exibido no dashboard não foi usado isoladamente porque sua composição não estava detalhada o suficiente para sustentar uma leitura financeira completa da campanha.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="aprendizados">
+      <div class="inner">
+        <div class="topline">
+          <div class="brand"><span class="mark" aria-hidden="true"></span> Aprendizados da campanha</div>
+          <div class="slide-count">10 / 11</div>
+        </div>
+
+        <div class="kicker">O que fica da operação</div>
+        <h2>A Copa mostrou que <strong>contexto certo vale mais que pressão isolada</strong></h2>
+        <p class="lead">O volume foi relevante, mas os melhores sinais apareceram quando comunicação, oferta, base e momento do jogo estavam alinhados.</p>
+
+        <div class="lesson-grid">
+          <article class="lesson">
+            <div class="num">1</div>
+            <h3>A primeira promoção encontrou o melhor momento</h3>
+            <p>Oferta nova, preço agressivo, Brasil em alta, base menos saturada e canais simultâneos criaram o maior pico da campanha.</p>
+          </article>
+          <article class="lesson">
+            <div class="num">2</div>
+            <h3>WhatsApp trouxe o filiado de volta</h3>
+            <p>As ondas de lançamento e Novos Prêmios coincidiram com saltos claros de participação diária no Bolão.</p>
+          </article>
+          <article class="lesson">
+            <div class="num">3</div>
+            <h3>Push sustentou a frequência</h3>
+            <p>Mais de 80 comunicações do Bolão em 39 dias mantiveram retorno recorrente ao aplicativo.</p>
+          </article>
+          <article class="lesson">
+            <div class="num">4</div>
+            <h3>Timing foi mais importante que volume</h3>
+            <p>Campanhas de micro momento superaram 4% de CTR, enquanto ondas massivas ficaram próximas de 0,5% a 0,8%.</p>
+          </article>
+          <article class="lesson">
+            <div class="num">5</div>
+            <h3>Segmentação melhorou eficiência</h3>
+            <p>Públicos com saldo, histórico de compra, interesse anterior ou maior propensão responderam melhor que bases gerais.</p>
+          </article>
+          <article class="lesson">
+            <div class="num">6</div>
+            <h3>O resultado foi omnichannel</h3>
+            <p>Os maiores picos ocorreram com Meta, WhatsApp, Push e In-App ativos no mesmo período.</p>
+          </article>
+          <article class="lesson">
+            <div class="num">7</div>
+            <h3>Recorrência não é fidelização permanente</h3>
+            <p>O Bolão gerou repetição durante a competição, mas a queda após a eliminação do Brasil mostra dependência do evento.</p>
+          </article>
+          <article class="lesson">
+            <div class="num">8</div>
+            <h3>A mensuração limitou a atribuição</h3>
+            <p>Sem integração individual de compra, retirada, aceite e palpite, o relatório separa performance por canal e correlação por janela.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="fechamento">
+      <div class="inner">
+        <div class="topline">
+          <div class="brand"><span class="mark" aria-hidden="true"></span> Fechamento executivo</div>
+          <div class="slide-count">11 / 11</div>
+        </div>
+
+        <div class="kicker">Síntese final e próximos ciclos</div>
+        <h2>A campanha entregou escala comercial, retirada e participação, com <strong>um aprendizado claro de governança de dados</strong></h2>
+        <p class="lead">O desempenho veio da atuação conjunta entre oferta, contexto esportivo, mídia e CRM. A principal limitação foi a ausência de atribuição completa entre canais e conversões.</p>
+
+        <div class="closing-grid">
+          <div class="panel dark">
+            <span class="eyebrow">Fechamento</span>
+            <p>A campanha encerrou com 1,93 milhão de itens vendidos, 1,85 milhão de retiradas, 122,7 mil participantes no Bolão e 1,6 milhão de palpites.</p>
+            <p>A operação gerou mais de 510 milhões de envios de Push, mais de 252 milhões de impressões de Push, 26,8 milhões de impressões de mídia paga, 371 mil cliques, quase 500 mil mensagens de WhatsApp e 259 mil leituras.</p>
+            <p><em>A leitura mais forte:</em> comunicações contextualizadas e segmentadas foram mais eficientes que pressão massiva sem momento claro.</p>
+          </div>
+
+          <div class="panel green">
+            <span class="eyebrow">Próximos passos recomendados</span>
+            <div class="next-list">
+              <div class="next-item"><b>01</b><p>Integrar eventos individuais de compra, retirada, aceite, visita e palpite para medir atribuição com mais segurança.</p></div>
+              <div class="next-item"><b>02</b><p>Planejar assets de vídeo antes da janela de mídia para permitir teste real em TikTok e YouTube.</p></div>
+              <div class="next-item"><b>03</b><p>Antecipar decisões de verba para preservar tempo de teste, aprendizagem e redistribuição entre públicos.</p></div>
+              <div class="next-item"><b>04</b><p>Manter estratégia de micro momentos: jogo do dia, abertura de rodada, mudança de preço e nova premiação.</p></div>
+              <div class="next-item"><b>05</b><p>Tratar retirada como indicador comercial central e recorrência como comportamento de evento, não fidelização permanente.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footnote">Base do relatório: dados consolidados informados para Figurinhas, Álbuns, Bolão, Meta Ads, Push, WhatsApp, In-App e E-mail. Onde não há integração individual entre canal e conversão, a leitura foi tratada como correlação temporal e evidência operacional, não como atribuição direta.</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
